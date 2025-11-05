@@ -1,0 +1,733 @@
+/* ===== AUTH MODALS CSS - COMPLETE STYLES ===== */
+
+/* ===== MODAL OVERLAY & BASE STYLES ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.auth-modal {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+  border: 1px solid var(--border);
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-overlay.active .auth-modal {
+  transform: scale(1);
+}
+
+.max-w-420 {
+  max-width: 420px;
+}
+
+.max-w-480 {
+  max-width: 480px;
+}
+
+/* ===== MODAL HEADER & LOGO ===== */
+.modal-header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.back-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.close-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.modal-logo-container {
+  background: var(--accent);
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 6px rgba(195, 19, 19, 0.35);
+}
+
+.logo-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px;
+  width: 30px;
+  padding: 5px;
+}
+
+.logo-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 1px;
+  overflow: hidden;
+  background-color: #3a3b3c;
+}
+
+.logo-bar-1, .logo-bar-2 { width: 70%; }
+.logo-bar-3, .logo-bar-4, .logo-bar-5 { width: 100%; }
+
+.logo-bar .filler {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bar);
+  border-radius: 1px;
+  box-shadow: 0 0 8px rgba(255,215,187,0.25);
+}
+
+.modal-logo-text {
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== AUTH BUTTONS ===== */
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.auth-btn.google {
+  background: var(--bg);
+}
+
+.auth-btn.email {
+  background: var(--bg);
+}
+
+.auth-btn.join {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.auth-btn.join:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  padding: 0 15px;
+}
+
+.modal-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.modal-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ===== FORM STYLES ===== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(195, 19, 19, 0.1);
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.username-availability {
+  margin-top: 5px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.available {
+  color: #10b981;
+}
+
+.unavailable {
+  color: #ef4444;
+}
+
+.password-strength {
+  margin-top: 8px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.password-strength-bar {
+  height: 100%;
+  width: 0%;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.strength-weak {
+  background: #ef4444;
+  width: 25%;
+}
+
+.strength-fair {
+  background: #f59e0b;
+  width: 50%;
+}
+
+.strength-good {
+  background: #10b981;
+  width: 75%;
+}
+
+.strength-strong {
+  background: #10b981;
+  width: 100%;
+}
+
+.strength-text {
+  font-size: 12px;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  margin-top: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox.checked::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+}
+
+.checkbox-label {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.checkbox-label a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ===== DATE INPUTS ===== */
+.date-inputs {
+  display: flex;
+  gap: 10px;
+}
+
+.date-inputs select {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.date-inputs select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(195, 19, 19, 0.1);
+}
+
+.date-inputs select option {
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px;
+}
+
+/* Submit Buttons */
+.form-submit,
+.captcha-submit {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.form-submit:hover,
+.captcha-submit:hover:not(:disabled) {
+  background: #dc2626;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.captcha-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Forgot Password */
+.forgot-password {
+  text-align: right;
+  margin-top: 5px;
+}
+
+.forgot-password a {
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* ===== OTP STYLES ===== */
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.otp-input {
+  width: 50px;
+  height: 60px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(195, 19, 19, 0.1);
+}
+
+.otp-timer {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.otp-resend {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.otp-resend a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* ===== CAPTCHA STYLES ===== */
+.captcha-container {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* CAPTCHA Loading State */
+.captcha-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--muted);
+}
+
+.captcha-loading .loading-spinner {
+  margin-bottom: 10px;
+}
+
+/* CAPTCHA Ready State */
+.captcha-ready {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CAPTCHA Error State */
+.captcha-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: #ef4444;
+}
+
+.captcha-reload {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--muted);
+  z-index: 2;
+}
+
+.captcha-reload:hover {
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+.captcha-retry-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.captcha-retry-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* Force CAPTCHA to stay within its container */
+.grecaptcha-badge,
+.grecaptcha-logo,
+iframe[src*="google.com/recaptcha"] {
+  position: relative !important;
+  z-index: 1 !important;
+  transform: scale(0.9) !important;
+}
+
+/* Ensure CAPTCHA iframe is properly contained */
+iframe[src*="google.com/recaptcha"] {
+  max-width: 100% !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Logo Animation */
+.logo-container:hover .logo-bar .filler,
+.modal-logo-container:hover .logo-bar .filler {
+  animation: logoPulse 0.5s ease;
+}
+
+@keyframes logoPulse {
+  0% { transform: scaleY(1); }
+  50% { transform: scaleY(0.7); }
+  100% { transform: scaleY(1); }
+}
+
+/* ===== SCROLLBAR STYLES ===== */
+.auth-modal::-webkit-scrollbar {
+  width: 3px;
+}
+
+.auth-modal::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 20px;
+  margin: 10px 0;
+}
+
+.auth-modal::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 20px;
+}
+
+.auth-modal::-webkit-scrollbar-thumb:hover {
+  background: #a80f0f;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .auth-modal {
+    padding: 30px 25px;
+  }
+  
+  .modal-logo-container {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .modal-logo-text {
+    font-size: 24px;
+  }
+  
+  .date-inputs {
+    flex-direction: row;
+  }
+  
+  .date-inputs select {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  
+  .otp-input {
+    width: 40px;
+    height: 50px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-modal {
+    padding: 25px 20px;
+  }
+  
+  .modal-logo-container {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .modal-logo-text {
+    font-size: 22px;
+  }
+  
+  .modal-title {
+    font-size: 20px;
+  }
+  
+  .date-inputs {
+    flex-direction: row;
+  }
+  
+  .date-inputs select {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+  
+  .otp-input {
+    width: 35px;
+    height: 45px;
+    font-size: 18px;
+  }
+}
+
+

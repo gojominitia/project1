@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circular Stacked Preloader - Light/Dark Theme</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-color: #111;
+      --text-color: #FFD7BB;
+      --toggle-bg: #333;
+      --toggle-border: #555;
+      --circle-color: #C31313;
+    }
+
+    body.light-theme {
+      --bg-color: #f5f5f5;
+      --text-color: #333;
+      --toggle-bg: #e0e0e0;
+      --toggle-border: #ccc;
+      --circle-color: #FF4040;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      transition: background-color 0.5s ease;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--toggle-bg);
+      border: 2px solid var(--toggle-border);
+      border-radius: 50px;
+      width: 60px;
+      height: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 0 5px;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .theme-toggle::before {
+      content: '';
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--text-color);
+      transition: transform 0.3s ease;
+    }
+
+    body.light-theme .theme-toggle::before {
+      transform: translateX(30px);
+    }
+
+    /* Preloader wrapper */
+    .preloader-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeOut 0.8s ease-in-out 4s forwards;
+      transform-origin: center center;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: scale(0.9);
+        visibility: hidden;
+      }
+    }
+
+    /* Breathing animation */
+    .breathing {
+      animation: breathe 2.8s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.85); }
+    }
+
+    /* Outer rotating circle */
+    .outer-rotating-circle {
+      position: relative;
+      width: 95px;
+      height: 95px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5px;
+      background: conic-gradient(
+        from 0deg,
+        rgba(255, 40, 40, 0.9) 0deg,
+        rgba(255, 40, 40, 0.3) 90deg,
+        rgba(255, 40, 40, 0.1) 180deg,
+        rgba(255, 40, 40, 0.3) 270deg,
+        rgba(255, 40, 40, 0.9) 360deg
+      );
+      box-shadow: 0 0 25px rgba(255, 40, 40, 0.3);
+      animation: spin 2.5s linear infinite;
+      overflow: hidden;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Inner fixed circle */
+    .circle-wrapper {
+      width: 65px;
+      height: 65px;
+      background-color: var(--circle-color);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow:
+        inset 0 0 8px rgba(255, 50, 50, 0.4),
+        0 0 8px rgba(255, 0, 0, 0.3);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(0deg);
+      animation: freeze-rotation 2.5s linear infinite;
+    }
+
+    @keyframes freeze-rotation {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+
+    /* Bars container (from preloader2) */
+    .bars-container {
+      position: relative;
+      background: var(--circle-color);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 6px rgba(255, 60, 60, 0.35);
+    }
+
+    /* Bars stacked vertically */
+    .preloader-bars {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      width: 30px;
+      padding: 5px;
+    }
+
+    .bar {
+      background-color: #FFD7BB;
+      border-radius: 1.4px;
+      height: 6px;
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    .bar-1, .bar-2 { width: 70%; }
+    .bar-3, .bar-4, .bar-5 { width: 100%; }
+
+    @keyframes dropIn {
+      0% { opacity: 0; transform: translateY(-5px); }
+      70% { opacity: 1; transform: translateY(1px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .bar-5 { animation: dropIn 0.5s ease-out 0.1s forwards; }
+    .bar-4 { animation: dropIn 0.5s ease-out 0.3s forwards; }
+    .bar-3 { animation: dropIn 0.5s ease-out 0.5s forwards; }
+    .bar-2 { animation: dropIn 0.5s ease-out 0.7s forwards; }
+    .bar-1 { animation: dropIn 0.5s ease-out 0.9s forwards; }
+
+    /* Footer logo section */
+    .footer-logo {
+      position: fixed;
+      bottom: 45px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFD7BB;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      opacity: 0;
+      animation: glowReveal 2.5s ease-in-out 3s forwards, float 4s ease-in-out 3s infinite;
+      background: linear-gradient(90deg, #FFD7BB, #FFBBAA, #FFD7BB);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.light-theme .footer-logo {
+      color: #C31313;
+      background: linear-gradient(90deg, #C31313, #FF4040, #C31313);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-3px); }
+    }
+
+    @keyframes glowReveal {
+      0% { opacity: 0; text-shadow: none; }
+      50% { opacity: 1; text-shadow: 0 0 10px rgba(255, 120, 120, 0.6); }
+      100% { opacity: 1; text-shadow: 0 0 20px rgba(255, 150, 150, 0.8); }
+    }
+
+    .footer-logo img {
+      height: 38px;
+      width: 38px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 215, 187, 0.6);
+      filter: drop-shadow(0 0 8px rgba(255, 100, 100, 0.9));
+      animation: logoPulse 2s ease-in-out 3s infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(255, 100, 100, 0.9)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 14px rgba(255, 160, 160, 1)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="theme-toggle" id="themeToggle"></div>
+  
+  <div class="preloader-wrapper breathing">
+    <div class="outer-rotating-circle">
+      <div class="circle-wrapper">
+        <div class="bars-container">
+          <div class="preloader-bars">
+            <div class="bar bar-1"></div>
+            <div class="bar bar-2"></div>
+            <div class="bar bar-3"></div>
+            <div class="bar bar-4"></div>
+            <div class="bar bar-5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-logo">
+    <span>A product of</span>
+    <img src="IMG-20250727-WA0097(1).jpg" alt="Company Logo" />
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('themeToggle');
+      const currentTheme = localStorage.getItem('theme') || 'dark';
+      if (currentTheme === 'light') {
+        document.body.classList.add('light-theme');
+      }
+
+      themeToggle.addEventListener('click', function() {
+        document.body.classList.toggle('light-theme');
+        const theme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
+        localStorage.setItem('theme', theme);
+      });
+    });
+  </script>
+</body>
+</html>

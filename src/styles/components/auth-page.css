@@ -1,0 +1,165 @@
+/* src/styles/components/auth-page.css */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg); /* CHANGED: Use theme variable */
+  padding: 20px;
+}
+
+.auth-page__container {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.auth-page__card {
+  background: var(--surface); /* CHANGED: Use theme variable */
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid var(--border); /* ADDED: Border for better theme visibility */
+}
+
+/* Hide all modals by default on auth page */
+.auth-page__card .modal {
+  display: none;
+}
+
+/* Show only the active modal */
+.auth-page__card .modal[data-active="true"] {
+  display: block;
+  position: relative;
+  width: 100%;
+  box-shadow: none;
+}
+
+.auth-page__card .modal-content {
+  width: 100%;
+  border-radius: 16px;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 10px;
+  }
+  
+  .auth-page__card {
+    border-radius: 12px;
+  }
+}
+
+/* Tip Banner Styles */
+.tip-banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--accent) 0%, #dc2626 100%); /* CHANGED: Use accent color */
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 20px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.tip-banner--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tip-banner--hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.tip-banner__emoji {
+  font-size: 24px;
+  flex-shrink: 0;
+  animation: bounce 2s infinite;
+}
+
+.tip-banner__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tip-banner__text {
+  color: white;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.tip-banner__category {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tip-banner__progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+}
+
+.tip-banner__progress-bar {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 0 0 16px 16px;
+  animation: progressBar linear forwards;
+  transform-origin: left;
+}
+
+@keyframes progressBar {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .tip-banner {
+    padding: 12px;
+    margin: 16px 0;
+  }
+  
+  .tip-banner__text {
+    font-size: 13px;
+  }
+  
+  .tip-banner__emoji {
+    font-size: 20px;
+  }
+}

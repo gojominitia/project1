@@ -1,0 +1,22 @@
+:root {
+  /* Colors - Dark Theme (Default) */
+  --bg: #0a0e1a;
+  --text: #ffffff;
+  --accent: #ef4444; /* Changed to Tailwind red-500 */
+  --bar: #FFD7BB;
+  --primary: #ef4444; /* Changed to Tailwind red-500 */
+  --surface: #151922;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.1);    
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #0a0e1a;
+  --accent: #ef4444; /* Changed to Tailwind red-500 */
+  --bar: #FFD7BB;
+  --primary: #ef4444; /* Changed to Tailwind red-500 */
+  --surface: #f3f4f6;
+  --muted: #6b7280;
+  --border: rgba(0, 0, 0, 0.1);
+}

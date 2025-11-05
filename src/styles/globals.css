@@ -1,0 +1,481 @@
+/* src/styles/globals.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import './variables.css';
+
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== BASE RESET & GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: all 0.3s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ===== ELEMENT RESETS ===== */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a80f0f;
+}
+
+/* ===== ACCESSIBILITY ===== */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Ultra-small mobile devices (320px and below) */
+@media (max-width: 320px) {
+  .nav {
+    padding: 12px 10px;
+  }
+  
+  .hero {
+    padding: 30px 10px;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  
+  .search-input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  
+  .trending-topic {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  
+  /* Feed page mobile fixes */
+  .fixed nav .flex button {
+    min-width: 44px; /* Minimum touch target */
+    min-height: 44px;
+  }
+  
+  .fixed nav .flex button span {
+    font-size: 10px;
+  }
+  
+  /* Card spacing */
+  .bg-surface\\/50 {
+    padding: 12px;
+  }
+  
+  /* Text sizes for small screens */
+  .text-lg {
+    font-size: 1rem;
+  }
+  
+  .text-xl {
+    font-size: 1.125rem;
+  }
+  
+  .text-2xl {
+    font-size: 1.25rem;
+  }
+  
+  /* Mobile footer adjustments */
+  .mobile-footer button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Small mobile devices (321px - 375px) */
+@media (min-width: 321px) and (max-width: 375px) {
+  .nav {
+    padding: 12px;
+  }
+  
+  .hero {
+    padding: 35px 12px;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  /* Ensure proper touch targets */
+  button, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Medium mobile devices (376px - 428px) - iPhone Plus/Pro Max */
+@media (min-width: 376px) and (max-width: 428px) {
+  .nav {
+    padding: 14px 16px;
+  }
+  
+  .hero {
+    padding: 40px 16px;
+  }
+}
+
+/* Tablet portrait (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav {
+    padding: 15px 20px;
+  }
+  
+  .hero {
+    padding: 60px 24px;
+  }
+  
+  /* Tablet specific adjustments */
+  .sidebar-collapsed {
+    width: 80px;
+  }
+  
+  .sidebar-expanded {
+    width: 280px;
+  }
+}
+
+/* Desktop (1024px and above) */
+@media (min-width: 1024px) {
+  .nav {
+    padding: 16px 24px;
+  }
+  
+  .hero {
+    padding: 80px 32px;
+  }
+}
+
+/* ===== MOBILE SAFE AREAS & TOUCH OPTIMIZATIONS ===== */
+
+/* Safe area insets for modern mobile devices */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Fallback for browsers that don't support safe-area */
+@supports not (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: 20px;
+  }
+}
+
+/* Prevent zoom on iOS inputs */
+input, select, textarea {
+  font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+/* Better touch scrolling */
+* {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar for sidebar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Dark mode scrollbar support */
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* ===== COMPONENT UTILITIES ===== */
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus states for better accessibility */
+.focus\:ring-accent:focus {
+  --tw-ring-color: var(--accent);
+}
+
+/* Hover effects that don't break mobile */
+@media (hover: hover) {
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Active states for mobile touch feedback */
+.active-scale:active {
+  transform: scale(0.95);
+}
+
+/* ===== FEED-SPECIFIC STYLES ===== */
+
+/* Mobile header and footer spacing */
+.mobile-header-spacer {
+  height: 64px; /* Matches mobile header height */
+}
+
+.mobile-footer-spacer {
+  height: 80px; /* Matches mobile footer height + safe area */
+}
+
+/* Card hover effects that work on desktop only */
+@media (min-width: 1024px) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+}
+
+/* Mobile swipe actions */
+.swipe-container {
+  touch-action: pan-y;
+}
+
+/* ===== LOADING AND ANIMATION STATES ===== */
+
+/* Skeleton loading animation */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.skeleton {
+  animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: var(--border);
+}
+
+/* Fade in animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fade-in-up 0.5s ease-out;
+}
+
+/* ===== FORM STYLES ===== */
+
+/* Custom form elements */
+.form-input {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent)/20;
+}
+
+.form-input::placeholder {
+  color: var(--muted);
+}
+
+/* ===== BUTTON VARIANTS ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  border: 2px solid transparent;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: #a80f0f;
+  border-color: #a80f0f;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--background);
+  border-color: var(--accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* ===== RESPONSIVE TEXT UTILITIES ===== */
+
+.text-responsive-lg {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+}
+
+.text-responsive-xl {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+.text-responsive-2xl {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* ===== GRID LAYOUT UTILITIES ===== */
+
+.grid-responsive {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* ===== REDUCED MOTION SUPPORT ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
