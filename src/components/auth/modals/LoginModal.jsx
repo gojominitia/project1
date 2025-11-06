@@ -1,5 +1,5 @@
 // src/components/auth/modals/LoginModal.jsx
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
 import AuthHeader from '../AuthHeader';
@@ -12,8 +12,16 @@ const LoginModal = () => {
     password: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isLoginPage, setIsLoginPage] = useState(false);
 
-  const { navigateToAuth, closeModal } = useModal();
+  useEffect(() => {
+    // Check if we're on the login page (client-side only)
+    if (typeof window !== 'undefined') {
+      setIsLoginPage(window.location.pathname === '/auth/login');
+    }
+  }, []);
+
+  const { navigateToAuth, closeModal, isModalOpen } = useModal();
   const preloaderRef = useRef();
 
   const handleChange = (e) => {
@@ -86,8 +94,6 @@ const LoginModal = () => {
   };
 
   // Always render when this modal is active or we're on login page
-  const isLoginPage = window.location.pathname === '/auth/login';
-  const { isModalOpen } = useModal();
   const shouldShow = isLoginPage || isModalOpen('login');
 
   if (!shouldShow) return null;

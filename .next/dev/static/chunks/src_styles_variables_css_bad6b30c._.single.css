@@ -1,0 +1,24 @@
+/* [project]/src/styles/variables.css [app-client] (css) */
+:root {
+  --bg: #0a0e1a;
+  --text: #fff;
+  --accent: #ef4444;
+  --bar: #ffd7bb;
+  --primary: #ef4444;
+  --surface: #151922;
+  --muted: #9ca3af;
+  --border: #ffffff1a;
+}
+
+[data-theme="light"] {
+  --bg: #fff;
+  --text: #0a0e1a;
+  --accent: #ef4444;
+  --bar: #ffd7bb;
+  --primary: #ef4444;
+  --surface: #f3f4f6;
+  --muted: #6b7280;
+  --border: #0000001a;
+}
+
+/*# sourceMappingURL=src_styles_variables_css_bad6b30c._.single.css.map*/

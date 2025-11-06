@@ -1,13 +1,13 @@
 // src/components/landing/HeroSection.jsx
 import React, { useState, useRef } from 'react';
 import { useModal } from '../../contexts/ModalContext';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const HeroSection = ({ onSearchIconClick }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchActive, setIsSearchActive] = useState(false);
   const { openModal } = useModal();
-  const navigate = useNavigate();
+  const router = useRouter();
   const preloaderTriggerRef = useRef(null);
   const searchInputRef = useRef(null);
 
@@ -16,7 +16,7 @@ const HeroSection = ({ onSearchIconClick }) => {
     if (window.showInappPreloader) {
       window.showInappPreloader('/feed');
     } else {
-      navigate('/feed');
+      router.push('/feed');
     }
   };
 

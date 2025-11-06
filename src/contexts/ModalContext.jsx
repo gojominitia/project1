@@ -1,13 +1,13 @@
 // src/contexts/ModalContext.jsx
 import React, { createContext, useContext, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const ModalContext = createContext();
 
 export const ModalProvider = ({ children }) => {
   const [activeModal, setActiveModal] = useState(null);
   const [modalData, setModalData] = useState({});
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const openModal = (modalName, data = {}) => {
     console.log(`Opening modal: ${modalName}`, data);
@@ -33,7 +33,7 @@ export const ModalProvider = ({ children }) => {
   // Helper function to navigate between auth pages
   const navigateToAuth = (path) => {
     if (window.location.pathname.startsWith('/auth')) {
-      navigate(path);
+      router.push(path);
     } else {
       // If we're not on auth page, open as modal
       const modalName = path.replace('/auth/', '');

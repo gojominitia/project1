@@ -1,11 +1,19 @@
 // src/components/auth/modals/AuthModal.jsx
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
 import AuthHeader from '../AuthHeader';
 
 const AuthModal = () => {
   const { isModalOpen, navigateToAuth, closeModal } = useModal();
+  const [isAuthPage, setIsAuthPage] = useState(false);
+
+  useEffect(() => {
+    // Check if we're on the auth page (client-side only)
+    if (typeof window !== 'undefined') {
+      setIsAuthPage(window.location.pathname === '/auth');
+    }
+  }, []);
 
   const handleGoogleAuth = () => {
     navigateToAuth('/auth?view=captcha&action=google_auth');
@@ -20,7 +28,6 @@ const AuthModal = () => {
   };
 
   // Show in modal context OR on auth page
-  const isAuthPage = window.location.pathname === '/auth';
   const shouldShow = isAuthPage || isModalOpen('auth');
 
   if (!shouldShow) return null;

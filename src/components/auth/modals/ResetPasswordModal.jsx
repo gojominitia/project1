@@ -1,16 +1,25 @@
-import React, { useState } from 'react';
+// Add 'use client' directive for Next.js App Router
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import { Modal } from '../../ui';
 import AuthHeader from '../AuthHeader';
 import { PasswordField } from '../inputs';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const ResetPasswordModal = () => {
   const [formData, setFormData] = useState({
     newPassword: '',
     confirmPassword: ''
   });
+  const [isResetPasswordPage, setIsResetPasswordPage] = useState(false);
 
-  const navigate = useNavigate();
+  const router = useRouter();
+
+  // Client-side checks for SSR compatibility
+  useEffect(() => {
+    setIsResetPasswordPage(window.location.pathname === '/auth/reset-password');
+  }, []);
 
   const handlePasswordSubmit = (e) => {
     e.preventDefault();
@@ -27,7 +36,7 @@ const ResetPasswordModal = () => {
     // Clear session storage and redirect
     sessionStorage.removeItem('verificationEmail');
     sessionStorage.removeItem('resetEmail');
-    navigate('/auth/login');
+    router.push('/auth/login');
   };
 
   const handleInputChange = (e) => {
@@ -38,11 +47,8 @@ const ResetPasswordModal = () => {
   };
 
   const goBack = () => {
-    navigate('/auth/verify-email');
+    router.push('/auth/verify-email');
   };
-
-  // Always show this modal when on /auth/reset-password route
-  const isResetPasswordPage = window.location.pathname === '/auth/reset-password';
 
   if (!isResetPasswordPage) return null;
 

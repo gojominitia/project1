@@ -1,0 +1,46 @@
+/* [project]/src/styles/utilities.css [app-client] (css) */
+.loading-spinner {
+  border: 4px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  animation: 1s linear infinite spin;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.captcha-retry-btn {
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
+  padding: 8px 16px;
+  font-size: 14px;
+  transition: all .3s;
+}
+
+.captcha-retry-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.line-clamp-2 {
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+/*# sourceMappingURL=src_styles_utilities_css_bad6b30c._.single.css.map*/

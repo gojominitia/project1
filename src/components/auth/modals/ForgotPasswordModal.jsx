@@ -1,5 +1,5 @@
 // src/components/auth/modals/ForgotPasswordModal.jsx
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
 import AuthHeader from '../AuthHeader';
@@ -9,6 +9,14 @@ import { InappPreloader } from '../../preloaders';
 const ForgotPasswordModal = () => {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isForgotPasswordPage, setIsForgotPasswordPage] = useState(false);
+
+  useEffect(() => {
+    // Check if we're on the forgot password page (client-side only)
+    if (typeof window !== 'undefined') {
+      setIsForgotPasswordPage(window.location.pathname === '/auth/forgot-password');
+    }
+  }, []);
 
   const { navigateToAuth, isModalOpen } = useModal();
   const preloaderRef = useRef();
@@ -70,7 +78,6 @@ const ForgotPasswordModal = () => {
   };
 
   // FIX: Use consistent modal name - match what navigateToAuth uses
-  const isForgotPasswordPage = window.location.pathname === '/auth/forgot-password';
   const shouldShow = isForgotPasswordPage || isModalOpen('forgot-password'); // Changed to 'forgot-password'
 
   if (!shouldShow) return null;

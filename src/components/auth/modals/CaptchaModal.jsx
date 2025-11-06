@@ -1,3 +1,6 @@
+// Add 'use client' directive for Next.js App Router
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
@@ -8,15 +11,26 @@ const CaptchaModal = () => {
   const widgetId = useRef(null);
   const [status, setStatus] = useState('idle');
   const [errorDetails, setErrorDetails] = useState('');
+  const [isClient, setIsClient] = useState(false);
+  const [isAuthPage, setIsAuthPage] = useState(false);
+  const [shouldShow, setShouldShow] = useState(false);
   const isInitializing = useRef(false);
   const hasVerified = useRef(false);
   
   const { isModalOpen, closeModal, modalData } = useModal();
   const { onSuccess, action = 'default' } = modalData || {};
 
-  // Check if we're on auth page or modal - move this logic outside conditional
-  const isAuthPage = window.location.pathname === '/auth';
-  const shouldShow = isModalOpen('captcha') || (isAuthPage && window.location.search.includes('view=captcha'));
+  // Client-side checks for SSR compatibility
+  useEffect(() => {
+    setIsClient(true);
+    setIsAuthPage(window.location.pathname === '/auth');
+  }, []);
+
+  useEffect(() => {
+    if (isClient) {
+      setShouldShow(isModalOpen('captcha') || (isAuthPage && window.location.search.includes('view=captcha')));
+    }
+  }, [isClient, isAuthPage, isModalOpen]);
 
   // ALWAYS call hooks unconditionally, even if component returns null
   useEffect(() => {

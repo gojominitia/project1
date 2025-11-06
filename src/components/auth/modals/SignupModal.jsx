@@ -1,5 +1,5 @@
 // src/components/auth/modals/SignupModal.jsx
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
 import AuthHeader from '../AuthHeader';
@@ -19,8 +19,16 @@ const SignupModal = () => {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [usernameAvailable, setUsernameAvailable] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSignupPage, setIsSignupPage] = useState(false);
 
-  const { navigateToAuth, closeModal } = useModal();
+  useEffect(() => {
+    // Check if we're on the signup page (client-side only)
+    if (typeof window !== 'undefined') {
+      setIsSignupPage(window.location.pathname === '/auth/signup');
+    }
+  }, []);
+
+  const { navigateToAuth, closeModal, isModalOpen } = useModal();
   const preloaderRef = useRef();
 
   const handleChange = (e) => {
@@ -104,8 +112,6 @@ const SignupModal = () => {
   const years = Array.from({ length: currentYear - 1900 + 1 }, (_, i) => currentYear - i);
 
   // Always render when this modal is active or we're on signup page
-  const isSignupPage = window.location.pathname === '/auth/signup';
-  const { isModalOpen } = useModal();
   const shouldShow = isSignupPage || isModalOpen('signup');
 
   if (!shouldShow) return null;

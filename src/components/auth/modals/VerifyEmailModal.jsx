@@ -1,23 +1,33 @@
+// Add 'use client' directive for Next.js App Router
+'use client';
+
 import React, { useState, useEffect, useRef } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
 import AuthHeader from '../AuthHeader';
 import { OtpInput } from '../inputs';
 import { InappPreloader } from '../../preloaders';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const VerifyEmailModal = () => {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [timeLeft, setTimeLeft] = useState(300);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [email, setEmail] = useState('');
+  const [purpose, setPurpose] = useState('signup');
+  const [isVerifyEmailPage, setIsVerifyEmailPage] = useState(false);
 
   const { openModal } = useModal();
-  const navigate = useNavigate();
+  const router = useRouter();
   const preloaderRef = useRef();
 
-  // Get email from session storage
-  const email = sessionStorage.getItem('verificationEmail') || '';
-  const purpose = sessionStorage.getItem('resetEmail') ? 'resetPassword' : 'signup';
+  // Client-side checks for SSR compatibility
+  useEffect(() => {
+    // Get email from session storage
+    setEmail(sessionStorage.getItem('verificationEmail') || '');
+    setPurpose(sessionStorage.getItem('resetEmail') ? 'resetPassword' : 'signup');
+    setIsVerifyEmailPage(window.location.pathname === '/auth/verify-email');
+  }, []);
 
   useEffect(() => {
     if (timeLeft > 0) {
@@ -105,12 +115,12 @@ const VerifyEmailModal = () => {
           if (otpCode.length === 6) {
             switch (purpose) {
               case 'resetPassword':
-                navigate('/auth/reset-password');
+                router.push('/auth/reset-password');
                 break;
               case 'signup':
               default:
                 alert('Email verified successfully! Your account has been created.');
-                navigate('/auth');
+                router.push('/auth');
                 break;
             }
           }
@@ -144,17 +154,14 @@ const VerifyEmailModal = () => {
   const goBack = () => {
     switch (purpose) {
       case 'resetPassword':
-        navigate('/auth/forgot-password');
+        router.push('/auth/forgot-password');
         break;
       case 'signup':
       default:
-        navigate('/auth/signup');
+        router.push('/auth/signup');
         break;
     }
   };
-
-  // Always show this modal when on /auth/verify-email route
-  const isVerifyEmailPage = window.location.pathname === '/auth/verify-email';
 
   if (!isVerifyEmailPage) return null;
 

@@ -1,15 +1,15 @@
 // src/components/landing/Footer.jsx
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 
 const Footer = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const handleNavigation = (path) => {
     if (window.showInappPreloader) {
       window.showInappPreloader(path);
     } else {
-      navigate(path);
+      router.push(path);
     }
   };
 

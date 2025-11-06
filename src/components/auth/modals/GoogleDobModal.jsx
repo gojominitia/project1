@@ -1,3 +1,6 @@
+// Add 'use client' directive for Next.js App Router
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { useModal } from '../../../contexts/ModalContext';
 import { Modal } from '../../ui';
@@ -10,12 +13,23 @@ const GoogleDobModal = () => {
     birthYear: ''
   });
   const [userEmail, setUserEmail] = useState('');
+  const [isClient, setIsClient] = useState(false);
+  const [isAuthPage, setIsAuthPage] = useState(false);
+  const [shouldShow, setShouldShow] = useState(false);
 
   const { isModalOpen, closeModal } = useModal();
 
-  // Check if we're on auth page or modal
-  const isAuthPage = window.location.pathname === '/auth';
-  const shouldShow = isModalOpen('googleDob') || (isAuthPage && window.location.search.includes('view=googleDob'));
+  // Client-side checks for SSR compatibility
+  useEffect(() => {
+    setIsClient(true);
+    setIsAuthPage(window.location.pathname === '/auth');
+  }, []);
+
+  useEffect(() => {
+    if (isClient) {
+      setShouldShow(isModalOpen('googleDob') || (isAuthPage && window.location.search.includes('view=googleDob')));
+    }
+  }, [isClient, isAuthPage, isModalOpen]);
 
   useEffect(() => {
     const googleUser = sessionStorage.getItem('googleUser');

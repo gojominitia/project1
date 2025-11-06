@@ -1,39 +1,31 @@
 // src/components/preloaders/InappPreloader.jsx
-import React, { useState, useEffect } from 'react';
+'use client';
+
+import React, { useState, useEffect, useImperativeHandle, forwardRef } from 'react';
+import { useRouter } from 'next/navigation';
 import './InappPreloader.css';
 
-const InappPreloader = () => {
+const InappPreloader = forwardRef((props, ref) => {
   const [isVisible, setIsVisible] = useState(false);
   const [loadingText, setLoadingText] = useState('Loading YOTop10');
+  const router = useRouter();
 
-  useEffect(() => {
-    // Global function to show preloader
-    window.showInappPreloader = (url = '/feed') => {
-      console.log('🔄 InappPreloader: Showing for URL:', url);
+  // Expose methods to parent components via ref
+  useImperativeHandle(ref, () => ({
+    startLoading: () => {
+      console.log('🔄 InappPreloader: Starting loading');
       setIsVisible(true);
       setLoadingText('Loading YOTop10');
-      
-      // Auto-hide after 2 seconds and navigate
-      setTimeout(() => {
-        console.log('✅ InappPreloader: Complete, navigating to:', url);
-        setIsVisible(false);
-        window.location.href = url;
-      }, 2000);
-
-      return () => clearInterval(textInterval);
-    };
-
-    // Global function to hide preloader
-    window.hideInappPreloader = () => {
-      console.log('🎯 Hiding preloader');
+    },
+    setPercentage: (percentage) => {
+      setLoadingText(`Loading YOTop10... ${percentage}%`);
+    },
+    completeLoading: () => {
+      console.log('✅ InappPreloader: Complete');
       setIsVisible(false);
-    };
-
-    return () => {
-      delete window.showInappPreloader;
-      delete window.hideInappPreloader;
-    };
-  }, []);
+      setLoadingText('Loading YOTop10');
+    }
+  }));
 
   // Handle navigation clicks
   useEffect(() => {
@@ -46,15 +38,15 @@ const InappPreloader = () => {
         const text = (target.textContent || '').toLowerCase();
 
         // Skip conditions
-        if (href === '#' || (href && href.startsWith('#')) || 
+        if (href === '#' || (href && href.startsWith('#')) ||
             target.getAttribute('target') === '_blank' ||
             target.closest('[role="dialog"], [aria-modal="true"]')) {
           return;
         }
 
         // Trigger for Start Journey buttons and internal links
-        if (className.includes('start-journey') || 
-            text.includes('start journey') || 
+        if (className.includes('start-journey') ||
+            text.includes('start journey') ||
             text.includes('start ranking') ||
             (href && href.startsWith('/') && href !== '/')) {
           
@@ -62,7 +54,16 @@ const InappPreloader = () => {
           e.stopPropagation();
           
           console.log('🚀 Navigation detected, showing preloader');
-          window.showInappPreloader(href || '/feed');
+          setIsVisible(true);
+          setLoadingText('Loading YOTop10');
+          
+          // Auto-hide after 2 seconds and navigate
+          setTimeout(() => {
+            console.log('✅ InappPreloader: Complete, navigating to:', href || '/feed');
+            setIsVisible(false);
+            router.push(href || '/feed');
+          }, 2000);
+          
           return false;
         }
       }
@@ -70,7 +71,7 @@ const InappPreloader = () => {
 
     document.addEventListener('click', handleNavigationClick, true);
     return () => document.removeEventListener('click', handleNavigationClick, true);
-  }, [isVisible]);
+  }, [isVisible, router]);
 
   if (!isVisible) return null;
 
@@ -90,6 +91,8 @@ const InappPreloader = () => {
       </div>
     </div>
   );
-};
+});
+
+InappPreloader.displayName = 'InappPreloader';
 
 export default InappPreloader;

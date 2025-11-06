@@ -1,0 +1,58 @@
+/* [project]/src/styles/components/interaction.css [app-client] (css) */
+.like-btn {
+  cursor: pointer;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.like-animation {
+  animation: .6s cubic-bezier(.175, .885, .32, 1.275) likePop;
+}
+
+@keyframes likePop {
+  0% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.2);
+  }
+
+  50% {
+    transform: scale(.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.comment-sparkle-btn {
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: all .3s;
+}
+
+.comment-sparkle-btn.liked {
+  color: #ef4444;
+  background-color: #ef44441a;
+  border-color: #ef44444d;
+}
+
+.comment-sparkle-btn.unliked {
+  color: #6b7280;
+  background-color: #fff;
+  border-color: #d1d5db;
+}
+
+.comment-sparkle-btn.unliked:hover {
+  color: #ef4444;
+  background-color: #ef44440d;
+  border-color: #ef444480;
+}
+
+/*# sourceMappingURL=src_styles_components_interaction_css_bad6b30c._.single.css.map*/

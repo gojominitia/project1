@@ -1,0 +1,167 @@
+/* [project]/src/styles/components/auth-page.css [app-client] (css) */
+.auth-page {
+  background: var(--bg);
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+}
+
+.auth-page__container {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.auth-page__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #0000001a;
+}
+
+.auth-page__card .modal {
+  display: none;
+}
+
+.auth-page__card .modal[data-active="true"] {
+  width: 100%;
+  box-shadow: none;
+  display: block;
+  position: relative;
+}
+
+.auth-page__card .modal-content {
+  border-radius: 16px;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 10px;
+  }
+
+  .auth-page__card {
+    border-radius: 12px;
+  }
+}
+
+.tip-banner {
+  background: linear-gradient(135deg, var(--accent) 0%, #dc2626 100%);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  border-radius: 16px;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px;
+  transition: all .5s cubic-bezier(.4, 0, .2, 1);
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(20px);
+  box-shadow: 0 8px 32px #0000001a;
+}
+
+.tip-banner--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tip-banner--hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.tip-banner__emoji {
+  flex-shrink: 0;
+  font-size: 24px;
+  animation: 2s infinite bounce;
+}
+
+.tip-banner__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tip-banner__text {
+  color: #fff;
+  text-shadow: 0 1px 2px #0000001a;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tip-banner__category {
+  color: #fffc;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tip-banner__progress {
+  background: #fff3;
+  border-radius: 0 0 16px 16px;
+  height: 3px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+.tip-banner__progress-bar {
+  transform-origin: 0;
+  background: #fffc;
+  border-radius: 0 0 16px 16px;
+  height: 100%;
+  animation: linear forwards progressBar;
+}
+
+@keyframes progressBar {
+  0% {
+    transform: scaleX(1);
+  }
+
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-5px);
+  }
+
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 480px) {
+  .tip-banner {
+    margin: 16px 0;
+    padding: 12px;
+  }
+
+  .tip-banner__text {
+    font-size: 13px;
+  }
+
+  .tip-banner__emoji {
+    font-size: 20px;
+  }
+}
+
+/*# sourceMappingURL=src_styles_components_auth-page_css_bad6b30c._.single.css.map*/
